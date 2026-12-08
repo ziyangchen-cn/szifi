@@ -41,6 +41,7 @@ params_szifi_default = {
 "tilemask_mode": "field", # "catalogue", "catalogue_buffer", or "field"
 "tilemask_buffer_arcmin": 15,
 "tile_type": "healpix", #"healpix" or "car"
+"template_pixwin": True, # CAR only: multiply the beam-convolved templates by the CAR pixel window. False for maps painted without it (e.g. FLAMINGO)
 
 
 "theta_find": "input",

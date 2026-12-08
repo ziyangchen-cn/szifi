@@ -11,6 +11,8 @@ class experiment:
         self.experiment_name = experiment_name
         self.params_szifi = params_szifi
         self.transmission_list = None
+        # CAR templates get the CAR pixel window unless the maps were painted without it (see params.py)
+        self.template_pixwin = params_szifi.get("template_pixwin", True)
 
         if self.experiment_name == "Planck_real":
 
@@ -176,6 +178,14 @@ window_f150_1756699200_20000000000.txt"]
             self.noise_levels = np.array([8.,10.,22.,54.])
             self.MJysr2muK = np.array([2.0676e3,3.371e3,1.7508e4,6.9653e5])
             self.tsz_sed = np.array([-4.2840e6,-2.7685e6,3.1517e5,2.6411e6])   # 2026-10-12: 278 GHz value was 2.7314e6 = fSZ(280 GHz)*T_CMB, inconsistent with nu_eff = 278 GHz (3.4% high); now fSZ(278)*T_CMB, matching nemo/sim-kit
+
+        elif self.experiment_name == "Flamingo": # SObaseline_simple with the 4th band at 280 GHz: FLAMINGO tSZ maps (sims/flamingo, 2026-11), drawn at delta frequencies 93/145/225/280 GHz, non-relativistic
+
+            self.nu_eff = np.array([93.,145.,225.,280.])*1e9
+            self.FWHM = np.array([2.2,1.4,1.,0.9])
+            self.noise_levels = np.array([8.,10.,22.,54.])
+            self.MJysr2muK = np.array([2.0676e3,3.371e3,1.7508e4,6.9653e5])   # copied from SObaseline_simple (only used for CIB/point-source units)
+            self.tsz_sed = np.array([-4.2840e6,-2.7685e6,3.1517e5,2.7314e6])   # 280 GHz: fSZ = 1.0021719865 (map tSZ/(y T_CMB), checked 2026-11-20) * 2.7255e6
             
         # elif self.experiment_name == "SO_iso_f090":
         #     self.nu_eff = np.array([93.])*1e9

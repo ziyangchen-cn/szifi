@@ -285,7 +285,7 @@ class gnfw:
             t_map_conv[:,:,i] = np.interp(theta_map,theta_vec,t_vec_conv[:,i],right=0.)
             t_map[:,:,i] = np.interp(theta_map,theta_vec,t_vec[:,i],right=0.)
 
-        if tile_type == "car":
+        if tile_type == "car" and exp.template_pixwin:
 
             # maps are pixel-window convolved (nemoModel applies enmap.apply_window
             # to the tSZ layer); the convolved template must match

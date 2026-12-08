@@ -1034,7 +1034,10 @@ def convolve_tmap_experiment(pix,tmap,exp,freqs=None,beam_type="gaussian",tile_t
                 sigma = exp.FWHM[freqs[i]]/(2.*np.sqrt(2.*np.log(2)))/60./180.*np.pi
                 # maps are pixel-window convolved (nemoModel applies enmap.apply_window
                 # to the tSZ layer); the template must match
-                tmap_convolved[:,:,i] = enmap.apply_window(enmap.smooth_gauss(map_freq, sigma), pow=1.0)
+                if exp.template_pixwin:
+                    tmap_convolved[:,:,i] = enmap.apply_window(enmap.smooth_gauss(map_freq, sigma), pow=1.0)
+                else:
+                    tmap_convolved[:,:,i] = enmap.smooth_gauss(map_freq, sigma)
 
             elif beam_type == "real":
                 from pixell import curvedsky
@@ -1044,7 +1047,10 @@ def convolve_tmap_experiment(pix,tmap,exp,freqs=None,beam_type="gaussian",tile_t
                 alm_smoothed = curvedsky.almxfl(alm, B_l)  # 这就是关键步骤：alm * B_l
                 template = enmap.zeros(map_freq.shape, map_freq.wcs)  # 这是一个空的 enmap 对象
                 # pixel window: same reason as the gaussian branch above
-                tmap_convolved[:,:,i] = enmap.apply_window(curvedsky.alm2map(alm_smoothed, template), pow=1.0)
+                if exp.template_pixwin:
+                    tmap_convolved[:,:,i] = enmap.apply_window(curvedsky.alm2map(alm_smoothed, template), pow=1.0)
+                else:
+                    tmap_convolved[:,:,i] = curvedsky.alm2map(alm_smoothed, template)
 
 
                 #tmap_convolved = None #todo
